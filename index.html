@@ -36,7 +36,7 @@
   .wrap{max-width:1180px;margin:0 auto;padding:0 32px;position:relative;z-index:1}
 
   /* ---- hero (wide, desktop-first) ---- */
-  header{padding:84px 0 44px;display:flex;align-items:center;gap:44px}
+  header{padding:52px 0 32px;display:flex;align-items:center;gap:44px}
   .avatar{width:132px;height:132px;flex:none;border-radius:32px;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:800;background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;box-shadow:0 0 60px rgba(186,44,100,.45);animation:floaty 6s ease-in-out infinite}
   img.avatar{object-fit:cover;padding:0}
   @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -45,6 +45,9 @@
   .handle{color:var(--muted);margin-top:8px;font-size:17px}
   .tagline{max-width:640px;margin-top:16px;color:#d8d8dc;font-size:19px}
   .links{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+  .hero-downloads{display:flex;gap:14px;margin-top:24px;flex-wrap:wrap;max-width:640px}
+  .hero-downloads .download{flex:1;min-width:230px;padding:16px 18px;font-size:16px;border-radius:14px;margin-top:0}
+  .hero-note{color:var(--muted);font-size:14px;margin-top:12px}
   .btn{display:inline-block;padding:12px 22px;border-radius:999px;border:1px solid var(--border);background:rgba(20,20,22,.85);text-decoration:none;font-weight:600;font-size:15px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
   .btn:hover{transform:translateY(-2px);border-color:#4a4a55;box-shadow:0 8px 24px rgba(0,0,0,.45)}
   .gradient-line{height:3px;border-radius:99px;margin:8px 0 10px;background:linear-gradient(90deg,var(--pink),var(--purple),var(--red),var(--pink));background-size:300% 100%;animation:slidegrad 9s linear infinite}
@@ -149,6 +152,12 @@
       <p class="brand-sub">Hey, I'm Sarah</p>
       <p class="handle">@omggSarahhwastaken</p>
       <p class="tagline">i make free windows apps. they're all below, free, no accounts, no ads.</p>
+      <p class="about" style="margin-top:10px">i just make tools i actually want to use. right now thats a windows cleanup app and a roblox friend tracker. both free, both update themselves.</p>
+      <div class="hero-downloads">
+        <a class="download toolkit" href="https://github.com/omggSarahhwastaken/SarahsToolkit/releases/latest/download/SarahsToolkitInstaller_x64.exe">Download Sarah's Toolkit</a>
+        <a class="download watch" href="https://github.com/omggSarahhwastaken/Watchblox/releases/latest/download/WatchbloxInstaller_x64.exe">Download Watchblox</a>
+      </div>
+      <p class="hero-note">got a bug or an idea? open an issue on github, thats the fastest way to reach me.</p>
       <div class="links">
         <a class="btn" href="https://github.com/omggSarahhwastaken" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="#downloads">Downloads</a>
@@ -160,14 +169,6 @@
     </div>
   </header>
   <div class="gradient-line"></div>
-
-  <section id="about" class="reveal">
-    <h2>About me</h2>
-    <p class="about">
-      i just make tools i actually want to use. right now thats a windows cleanup app and a roblox friend tracker. both free, both update themselves.
-    </p>
-    <p class="note">got a bug or an idea? open an issue on github, thats the fastest way to reach me.</p>
-  </section>
 
   <section id="downloads">
     <h2 class="reveal">Downloads</h2>
@@ -186,6 +187,7 @@
           <span class="version-badge"><span class="vb-label">release</span><span class="vb-value toolkit" id="badge-toolkit">v2.6.1</span></span>
         </div>
         <p>a cleanup app for windows. quick clean for the fast stuff, full clean when you want everything gone. it also shows your pc health and has some gaming tweaks in it.</p>
+        <a class="download toolkit" href="https://github.com/omggSarahhwastaken/SarahsToolkit/releases/latest/download/SarahsToolkitInstaller_x64.exe">Download Sarah's Toolkit</a>
         <ul class="features">
           <li>quick clean and full clean, tells you how much space it freed</li>
           <li>debloat that only lists junk apps, never the ones people actually use</li>
@@ -194,7 +196,6 @@
           <li>self-updating, install it once and it stays current</li>
         </ul>
         <div class="spacer"></div>
-        <a class="download toolkit" href="https://github.com/omggSarahhwastaken/SarahsToolkit/releases/latest/download/SarahsToolkitInstaller_x64.exe">Download Sarah's Toolkit</a>
         <div class="sublinks">
           <a href="https://github.com/omggSarahhwastaken/SarahsToolkit" target="_blank" rel="noopener">GitHub</a>
           <a href="https://github.com/omggSarahhwastaken/SarahsToolkit/releases" target="_blank" rel="noopener">All releases</a>
@@ -221,6 +222,7 @@
           <span class="version-badge"><span class="vb-label">release</span><span class="vb-value watch" id="badge-watchblox">v1.5.3</span></span>
         </div>
         <p><strong>see when your friends are playing.</strong> put your roblox username in once and it shows whos online, in game, or in studio. hit join and it drops you right in their server. no browser, no extension, no login.</p>
+        <a class="download watch" href="https://github.com/omggSarahhwastaken/Watchblox/releases/latest/download/WatchbloxInstaller_x64.exe">Download Watchblox</a>
         <ul class="features">
           <li>live dashboard with avatars and game names</li>
           <li>one click join into a friends exact server</li>
@@ -229,7 +231,6 @@
           <li>public data only, no cookie, no telemetry</li>
         </ul>
         <div class="spacer"></div>
-        <a class="download watch" href="https://github.com/omggSarahhwastaken/Watchblox/releases/latest/download/WatchbloxInstaller_x64.exe">Download Watchblox</a>
         <div class="sublinks">
           <a href="https://github.com/omggSarahhwastaken/Watchblox" target="_blank" rel="noopener">GitHub</a>
           <a href="https://github.com/omggSarahhwastaken/Watchblox/releases" target="_blank" rel="noopener">All releases</a>
