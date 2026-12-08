@@ -102,6 +102,26 @@
   .demo-log .done{color:#7ee2a0}
   .demo button.download{width:100%;border:0;cursor:pointer;font-family:inherit;font-size:16px;padding:16px;margin-top:18px}
   .demo button.download:disabled{opacity:.6;cursor:default}
+  /* ---- watchblox demo ---- */
+  .wb-demo{background:rgba(25,27,29,.92);border:1px solid var(--border);border-radius:var(--radius);padding:32px;max-width:880px}
+  .wb-filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}
+  .wb-filter{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13.5px;font-family:inherit}
+  .wb-filter.active{background:var(--red);border-color:var(--red);color:#fff}
+  .wb-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#0d0d0f;border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin:8px 0;color:var(--text);cursor:pointer;font-family:inherit;font-size:15px}
+  .wb-row:hover{border-color:#4a4a55}
+  .wb-row.selected{border-color:rgba(255,59,59,.7)}
+  .wb-av{width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#fff;background:linear-gradient(135deg,var(--pink),var(--purple))}
+  .wb-dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .wb-dot.online{background:#3ddc84}
+  .wb-dot.ingame{background:#3ddc84;box-shadow:0 0 8px #3ddc84}
+  .wb-dot.studio{background:#4da3ff}
+  .wb-dot.offline{background:#555}
+  .wb-name{font-weight:700}
+  .wb-status{color:var(--muted);font-size:13.5px}
+  .wb-detail{margin-top:16px;background:#0d0d0f;border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+  .wb-detail p{color:#c9c9ce;font-size:15px;margin-top:6px}
+  .wb-join{display:inline-block;margin-top:14px;padding:11px 22px;border-radius:12px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:15px}
+  .wb-join:disabled{opacity:.45;cursor:default}
   /* ---- feature detail ---- */
   .feat h4{font-size:16.5px;margin:16px 0 4px}
   .feat h4:first-child{margin-top:0}
@@ -272,6 +292,30 @@
       <div class="demo-log" id="demo-log">hit run a quick clean and watch it go.</div>
       <button class="download toolkit" id="demo-run" type="button">Run a quick clean</button>
       <p class="note" id="demo-done" hidden>thats the demo done. the real app does this on your actual pc, for real. <a href="https://github.com/omggSarahhwastaken/SarahsToolkit/releases/latest/download/SarahsToolkitInstaller_x64.exe">download sarahs toolkit</a> to run it for real.</p>
+    </div>
+  </section>
+
+  <section id="try-watchblox">
+    <h2 class="reveal">See watchblox in action</h2>
+    <p class="note reveal" style="margin-bottom:18px">sample friends, not real people. this is what the dashboard looks like when you open it.</p>
+    <div class="wb-demo reveal">
+      <div style="display:flex;align-items:center;gap:18px">
+        <img class="appicon" src="assets/watchblox.png" alt="Watchblox icon" width="68" height="68">
+        <div>
+          <span class="badge watch">Watchblox</span>
+          <h3>Your friends, live</h3>
+        </div>
+      </div>
+      <div class="wb-filters" id="wb-filters">
+        <button class="wb-filter active" type="button" data-filter="all">all</button>
+        <button class="wb-filter" type="button" data-filter="online">online</button>
+        <button class="wb-filter" type="button" data-filter="ingame">in game</button>
+        <button class="wb-filter" type="button" data-filter="offline">offline</button>
+      </div>
+      <div id="wb-list"></div>
+      <div class="wb-detail" id="wb-detail">
+        <p>tap a friend to see what youd get for them.</p>
+      </div>
     </div>
   </section>
 
@@ -505,6 +549,54 @@ function loadWhatsNew(repo, prefix){
 }
 loadWhatsNew('SarahsToolkit','wn-toolkit');
 loadWhatsNew('Watchblox','wn-watchblox');
+/* Watchblox preview: sample friends only, no real data, no live lookup */
+var wbList=document.getElementById('wb-list');
+var wbDetail=document.getElementById('wb-detail');
+if(wbList){
+  var wbFriends=[
+    {name:'mia', status:'ingame', label:'in game — bloxburg', game:'bloxburg'},
+    {name:'alex', status:'studio', label:'in studio', game:null},
+    {name:'noah', status:'ingame', label:'in game — bedwars', game:'bedwars'},
+    {name:'luna', status:'online', label:'online', game:null},
+    {name:'kai', status:'offline', label:'offline', game:null}
+  ];
+  var wbFilter='all';
+  function wbRender(){
+    wbList.innerHTML='';
+    wbFriends.forEach(function(f){
+      if(wbFilter!=='all' && f.status!==wbFilter && !(wbFilter==='online' && (f.status==='ingame' || f.status==='studio'))) return;
+      var b=document.createElement('button');
+      b.type='button';
+      b.className='wb-row';
+      b.innerHTML='<span class="wb-av">'+f.name.charAt(0).toUpperCase()+'</span><span class="wb-dot '+f.status+'"></span><span><span class="wb-name">'+f.name+'</span><br><span class="wb-status">'+f.label+'</span></span>';
+      b.addEventListener('click', function(){
+        document.querySelectorAll('.wb-row').forEach(function(r){ r.classList.remove('selected'); });
+        b.classList.add('selected');
+        var join = f.game
+          ? '<button class="wb-join" type="button" id="wb-join">Join '+f.name+' in '+f.game+'</button><p id="wb-join-note"></p>'
+          : '<button class="wb-join" type="button" disabled>not in a game right now</button>';
+        wbDetail.innerHTML='<div><span class="wb-name">'+f.name+'</span> — '+f.label+'</div><p>'+(f.game ? 'in the real app, join drops you straight into their exact '+f.game+' server.' : 'when they hop into a game, youll get a notification and a join button shows up here.')+'</p>'+join;
+        var jb=document.getElementById('wb-join');
+        if(jb){
+          jb.addEventListener('click', function(){
+            var n=document.getElementById('wb-join-note');
+            if(n) n.textContent='thats the demo. download watchblox to join your real friends for real.';
+          });
+        }
+      });
+      wbList.appendChild(b);
+    });
+  }
+  document.querySelectorAll('#wb-filters .wb-filter').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#wb-filters .wb-filter').forEach(function(x){ x.classList.remove('active'); });
+      btn.classList.add('active');
+      wbFilter=btn.getAttribute('data-filter');
+      wbRender();
+    });
+  });
+  wbRender();
+}
 /* Quick Clean demo: simulated run, nothing on the visitor's pc is touched */
 var demoRun=document.getElementById('demo-run');
 var demoLog=document.getElementById('demo-log');
