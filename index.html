@@ -91,6 +91,17 @@
   .copy{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:8px;padding:6px 11px;cursor:pointer;font-size:13px;white-space:nowrap;transition:border-color .2s ease,transform .2s ease}
   .copy:hover{border-color:#4a4a55;transform:translateY(-1px)}
 
+  /* ---- quick clean demo ---- */
+  .demo{background:rgba(20,20,22,.92);border:1px solid var(--border);border-radius:var(--radius);padding:32px;max-width:880px}
+  .demo-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between}
+  .demo-freed{font-size:34px;font-weight:800;line-height:1}
+  .demo-freed small{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:4px}
+  .demo-bar{height:10px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:18px 0 14px}
+  #demo-fill{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--pink));transition:width .45s ease}
+  .demo-log{background:#0d0d0f;border:1px solid var(--border);border-radius:12px;padding:16px 18px;min-height:168px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;color:#c9c9ce;line-height:1.8}
+  .demo-log .done{color:#7ee2a0}
+  .demo button.download{width:100%;border:0;cursor:pointer;font-family:inherit;font-size:16px;padding:16px;margin-top:18px}
+  .demo button.download:disabled{opacity:.6;cursor:default}
   /* ---- feature detail ---- */
   .feat h4{font-size:16.5px;margin:16px 0 4px}
   .feat h4:first-child{margin-top:0}
@@ -155,6 +166,7 @@
       <div class="links">
         <a class="btn" href="https://github.com/omggSarahhwastaken" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="#downloads">Downloads</a>
+        <a class="btn" href="#try-it">Try it</a>
         <a class="btn" href="#features">Features</a>
         <a class="btn" href="#safety">Safety</a>
         <a class="btn" href="#install">How to install</a>
@@ -240,6 +252,27 @@
 
     </div>
     <p class="note reveal">both installers are unsigned so windows will probably warn you on first run, just click more info then run anyway. the download buttons always point to the latest release.</p>
+  </section>
+
+  <section id="try-it">
+    <h2 class="reveal">Try it right here</h2>
+    <p class="note reveal" style="margin-bottom:18px">this is just a demo, it doesnt touch anything on your pc. it shows what a quick clean feels like.</p>
+    <div class="demo reveal">
+      <div class="demo-head">
+        <div style="display:flex;align-items:center;gap:18px">
+          <img class="appicon" src="assets/toolkit.png" alt="Sarah's Toolkit icon" width="68" height="68">
+          <div>
+            <span class="badge toolkit">Sarah's Toolkit</span>
+            <h3>Quick Clean, simulated</h3>
+          </div>
+        </div>
+        <div class="demo-freed"><span id="demo-freed">0 MB</span><small>freed in this demo</small></div>
+      </div>
+      <div class="demo-bar"><div id="demo-fill"></div></div>
+      <div class="demo-log" id="demo-log">hit run a quick clean and watch it go.</div>
+      <button class="download toolkit" id="demo-run" type="button">Run a quick clean</button>
+      <p class="note" id="demo-done" hidden>thats the demo done. the real app does this on your actual pc, for real. <a href="https://github.com/omggSarahhwastaken/SarahsToolkit/releases/latest/download/SarahsToolkitInstaller_x64.exe">download sarahs toolkit</a> to run it for real.</p>
+    </div>
   </section>
 
   <section id="whats-new">
@@ -472,6 +505,45 @@ function loadWhatsNew(repo, prefix){
 }
 loadWhatsNew('SarahsToolkit','wn-toolkit');
 loadWhatsNew('Watchblox','wn-watchblox');
+/* Quick Clean demo: simulated run, nothing on the visitor's pc is touched */
+var demoRun=document.getElementById('demo-run');
+var demoLog=document.getElementById('demo-log');
+var demoFill=document.getElementById('demo-fill');
+var demoFreed=document.getElementById('demo-freed');
+var demoDone=document.getElementById('demo-done');
+if(demoRun){
+  var demoSteps=[
+    ['temp files', 1240],
+    ['browser cache', 860],
+    ['shader cache', 540],
+    ['windows update cache', 380],
+    ['log files', 96]
+  ];
+  demoRun.addEventListener('click', function(){
+    demoRun.disabled=true;
+    demoRun.textContent='cleaning...';
+    demoLog.innerHTML='';
+    if(demoDone) demoDone.hidden=true;
+    var freed=0, total=3116, i=0;
+    function step(){
+      if(i>=demoSteps.length){
+        demoRun.disabled=false;
+        demoRun.textContent='Run it again';
+        demoLog.innerHTML+='<div class="done">done. '+(freed/1024).toFixed(1)+' gb freed in the demo.</div>';
+        if(demoDone) demoDone.hidden=false;
+        return;
+      }
+      var item=demoSteps[i];
+      freed+=item[1];
+      demoLog.innerHTML+='<div>cleaned '+item[0]+' — '+item[1]+' mb freed</div>';
+      demoFreed.textContent=freed>=1024 ? (freed/1024).toFixed(1)+' GB' : freed+' MB';
+      demoFill.style.width=Math.round(freed/total*100)+'%';
+      i++;
+      setTimeout(step, 650);
+    }
+    step();
+  });
+}
 var io=new IntersectionObserver(function(entries){
   entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
 },{threshold:.12});
