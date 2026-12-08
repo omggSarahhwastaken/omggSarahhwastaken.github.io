@@ -247,14 +247,14 @@
         <div class="badges">
           <span class="version-badge"><span class="vb-label">release</span><span class="vb-value watch" id="badge-watchblox">v1.5.3</span></span>
         </div>
-        <p><strong>see when your friends are playing.</strong> put your roblox username in once and it shows whos online, in game, or in studio. hit join and it drops you right in their server. no browser, no extension, no login.</p>
+        <p><strong>see when your friends are playing.</strong> put your roblox username in, or log in right inside the app, and it shows whos online, in game, or in studio. hit join and it drops you right in their server. no browser, no extension.</p>
         <a class="download watch" href="https://github.com/omggSarahhwastaken/Watchblox/releases/latest/download/WatchbloxInstaller_x64.exe">Download Watchblox</a>
         <ul class="features">
           <li>live dashboard with avatars and game names</li>
           <li>one click join into a friends exact server</li>
           <li>activity feed and windows notifications</li>
           <li>profiles, mutual friends, and a friend network graph</li>
-          <li>public data only, no cookie, no telemetry</li>
+          <li>public data only, no telemetry</li>
         </ul>
         <div class="spacer"></div>
         <div class="sublinks">
@@ -392,7 +392,7 @@
         <h4>Profiles, mutuals &amp; the friend graph</h4>
         <p>open any friends profile for their avatar, bio, join date, groups, and roles. mutuals shows who you have in common, and the network graph maps your whole friend circle. drag to pan, scroll to zoom.</p>
         <h4>Private by design</h4>
-        <p>everything comes from robloxs public data, and your settings and history stay on your pc. the full rundown is in the safety section below. you can watch anyone by username too, even if theyre not your friend.</p>
+        <p>everything comes from robloxs public data, and your settings and history stay on your pc. logging in is optional, and your login stays on your pc too. the full rundown is in the safety section below. you can watch anyone by username too, even if theyre not your friend.</p>
       </article>
 
     </div>
@@ -426,14 +426,21 @@
             <h3>Public data only</h3>
           </div>
         </div>
-        <h4>No login needed</h4>
-        <p>friend lists and presence are public roblox data. no cookie, no password, no login needed. nothing about your account gets sent anywhere.</p>
+        <h4>Logging in</h4>
+        <p>logging in is optional. you can log in with your roblox account right inside the app, no more copying cookies from dev tools, and the paste option is still there if you prefer it. your login is stored on your pc, encrypted, and never sent anywhere.</p>
         <h4>Stays on your pc</h4>
         <p>no telemetry, no accounts. all your settings and history stay on your pc in %LOCALAPPDATA%\Watchblox.</p>
       </article>
 
     </div>
     <p class="note reveal">both installers are unsigned, signing certs cost money and these are free hobby projects. smartscreen flags any unsigned installer, click more info then run anyway. both projects are public on github if you want to check them.</p>
+    <div class="demo reveal" style="margin-top:20px">
+      <h4 style="margin:0 0 4px">Check before you run it</h4>
+      <p style="color:#c9c9ce;font-size:15px">pulled live from github, so this is always the current installer. if the file you downloaded doesnt match the name and size below, dont run it, grab a fresh copy from the download buttons above.</p>
+      <p style="color:#c9c9ce;font-size:15px;margin-top:10px"><strong>Sarah's Toolkit:</strong> <span id="asset-toolkit">SarahsToolkitInstaller_x64.exe · 63.5 MB</span></p>
+      <p style="color:#c9c9ce;font-size:15px;margin-top:6px"><strong>Watchblox:</strong> <span id="asset-watchblox">WatchbloxInstaller_x64.exe · 69.0 MB</span></p>
+      <p class="note">both apps are open source, the code is on github if you want to read it before you install.</p>
+    </div>
   </section>
 
   <section id="install">
@@ -454,7 +461,7 @@
         <ol class="steps">
           <li class="watch-step"><div><b>Download it</b><span>click download above, or paste the powershell line from the watchblox card into powershell.</span></div></li>
           <li class="watch-step"><div><b>Run the installer</b><span>run the installer. no admin needed for watchblox.</span></div></li>
-          <li class="watch-step"><div><b>Enter your Roblox username</b><span>thats it. your friend dashboard fills in, and join works as soon as a friend is in game, if you have roblox player installed.</span></div></li>
+          <li class="watch-step"><div><b>Enter your Roblox username</b><span>thats it. log in inside the app, or just enter your roblox username. your friend dashboard fills in, and join works as soon as a friend is in game, if you have roblox player installed.</span></div></li>
         </ol>
       </article>
 
@@ -481,7 +488,7 @@
       </details>
       <details>
         <summary>Does Watchblox need my Roblox password or login?</summary>
-        <p>no. friend lists and presence are public roblox data, so no cookie, password, or login needed. the full rundown is in the safety section above.</p>
+        <p>you dont have to. logging in is optional, you can log in right inside the app, or paste a cookie if you prefer it. friend lists and presence are public roblox data, and your login stays on your pc. the full rundown is in the safety section above.</p>
       </details>
       <details>
         <summary>Is Sarah's Toolkit safe? Will it delete something I need?</summary>
@@ -547,6 +554,18 @@ function loadWhatsNew(repo, prefix){
     })
     .catch(function(){});
 }
+function loadAsset(repo, id){
+  fetch('https://api.github.com/repos/omggSarahhwastaken/'+repo+'/releases/latest')
+    .then(function(r){ if(!r.ok) throw new Error('no release'); return r.json(); })
+    .then(function(d){
+      var el=document.getElementById(id);
+      var a=(d.assets||[])[0];
+      if(el && a) el.textContent=a.name+' · '+(a.size/1048576).toFixed(1)+' MB';
+    })
+    .catch(function(){});
+}
+loadAsset('SarahsToolkit','asset-toolkit');
+loadAsset('Watchblox','asset-watchblox');
 loadWhatsNew('SarahsToolkit','wn-toolkit');
 loadWhatsNew('Watchblox','wn-watchblox');
 /* Watchblox preview: sample friends only, no real data, no live lookup */
