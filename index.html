@@ -154,6 +154,12 @@
 
   footer{padding:38px 0 50px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--border);margin-top:30px}
 
+  /* ---- background music pill ---- */
+  .music-pill{position:fixed;right:18px;bottom:18px;z-index:10;display:flex;align-items:center;gap:10px;background:rgba(20,20,22,.94);border:1px solid var(--border);border-radius:999px;padding:8px 14px 8px 8px;font-size:13.5px;color:#c9c9ce;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  .music-pill button{border:0;cursor:pointer;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;font-size:14px;font-family:inherit;flex:none}
+  .music-pill .music-name{white-space:nowrap}
+  .music-pill .music-name b{color:var(--text);font-weight:700}
+
   /* ---- scroll reveal ---- */
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
   .reveal.visible{opacity:1;transform:translateY(0)}
@@ -173,6 +179,11 @@
 <body>
 <div class="glow purple"></div><div class="glow red"></div><div class="glow pink"></div><div class="dots"></div>
 <div class="wrap">
+  <div class="music-pill" id="music-pill">
+    <button type="button" id="music-toggle" aria-label="Play background music">▶</button>
+    <span class="music-name"><b>After Hours</b> — omggSarahh</span>
+  </div>
+  <audio id="bg-music" src="assets/after-hours.mp3" preload="none" loop></audio>
 
   <header>
     <img class="avatar" src="assets/logo.png" alt="Sarah's Workshop logo" width="132" height="132">
@@ -653,6 +664,21 @@ if(demoRun){
     }
     step();
   });
+}
+/* Background music: faint, loops. Browsers block autoplay with sound, so try
+   once on load and let the pill button start it on tap if that was blocked. */
+var bgMusic=document.getElementById('bg-music');
+var musicToggle=document.getElementById('music-toggle');
+if(bgMusic && musicToggle){
+  bgMusic.volume=0.25;
+  function setMusicIcon(){ musicToggle.textContent=bgMusic.paused ? '▶' : '⏸'; }
+  musicToggle.addEventListener('click', function(){
+    if(bgMusic.paused){ bgMusic.play().then(setMusicIcon).catch(function(){}); }
+    else { bgMusic.pause(); setMusicIcon(); }
+  });
+  bgMusic.addEventListener('play', setMusicIcon);
+  bgMusic.addEventListener('pause', setMusicIcon);
+  bgMusic.play().then(setMusicIcon).catch(function(){ setMusicIcon(); });
 }
 var io=new IntersectionObserver(function(entries){
   entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
