@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://omggsarahhwastaken.github.io/sitemap.xml
